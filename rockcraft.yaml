@@ -508,7 +508,7 @@ parts:
     #source: https://sourceforge.net/projects/hplip/files/hplip/3.22.10/hplip-3.22.10.tar.gz
     plugin: autotools
     build-environment:
-      - PYTHON: python3
+      - PYTHON: /usr/bin/python3
       - LD_LIBRARY_PATH: $CRAFT_STAGE/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
       - CUPS_DATADIR: $CRAFT_STAGE/usr/share/cups
       - PPDC_DATADIR: $CRAFT_STAGE/usr/share/ppdc
@@ -692,6 +692,7 @@ parts:
       - xz-utils
       - curl
       - python3-dev
+      - python3-distutils
     stage-packages:
       - python3
       - python3-minimal
@@ -749,7 +750,7 @@ parts:
       - -usr/lib/*/libpci*
       - -usr/lib/*/libsensors.*
       - -usr/lib/*/libsnmp.*
-    after: [cups, pyppd]
+    after: [cups, pyppd, libppd]
 
   hplip-printer-app:
     plugin: make
