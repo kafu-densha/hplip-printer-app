@@ -479,8 +479,13 @@ parts:
     plugin: python
     build-packages:
       - python3.10
+      - python3.10-venv
     stage-packages:
       - python3.10
+    stage:
+      - bin/pyppd*
+      - bin/python*
+      - lib/python3*/site-packages/*
     override-prime: ""
 
   hplip:
@@ -702,7 +707,6 @@ parts:
       - libpython3.10-stdlib
       - wget
       - xz-utils
-      - python3-dev
       # We stage avahi-utils already in the "cups" part, to stage
       # everything Avahi-related there, to avoid any file clashes.
       #- avahi-utils
@@ -881,7 +885,6 @@ parts:
       set -eux
       craftctl default
       sed -i 's/use-ipv6=yes/use-ipv6=no/' ${CRAFT_PRIME}/etc/avahi/avahi-daemon.conf
-      sed -i 's|<user>messagebus</user>|<user>_daemon_</user>|; /<policy user="root">/,/<\/policy>/d' $CRAFT_PRIME/usr/share/dbus-1/system.conf
       sed -i 's/<policy group="netdev">/<policy group="_daemon_">/g; s/<policy user="root">/<policy user="_daemon_">/g' $CRAFT_PRIME/usr/share/dbus-1/system.d/avahi-dbus.conf
     stage-packages:
       - libdaemon0
@@ -911,13 +914,15 @@ parts:
 
   utils:
     plugin: nil
-    overlay-packages:
+    stage-packages:
       - python3
       - dbus
       - libnss-mdns
     override-prime: |
       set -eux
       craftctl default
+
+      sed -i 's|<user>messagebus</user>|<user>_daemon_</user>|; /<policy user="root">/,/<\/policy>/d' $CRAFT_PRIME/usr/share/dbus-1/system.conf
 
       # Set up Avahi Daemon runtime directory
       mkdir -p "$CRAFT_PRIME/var/run/avahi-daemon"
